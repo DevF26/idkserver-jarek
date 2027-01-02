@@ -3,12 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jarek Porombka — jarek.idkserver.de</title>
+    <title>Jarek Porombka — HogWorks Companion &amp; Support</title>
     <meta
       name="description"
-      content="Portfolio of Jarek Porombka — open-source games, Android apps, and software projects on idkserver.de."
+      content="Support Jarek Porombka and HogWorks Game Lab (hogworks.de) — PayPal QR code, Ko-fi, and open-source Android games: HogDrop, Snapo, and RetroLCD."
     />
+    <meta property="og:title" content="Jarek Porombka — HogWorks Game Lab &amp; Support" />
+    <meta
+      property="og:description"
+      content="Open-source, ad-free Android games from HogWorks (hogworks.de). Support Jarek via Ko-fi or PayPal.me QR code."
+    />
+    <meta property="og:image" content="assets/hogworks/logo-steampunk.png" />
+    <meta property="og:type" content="website" />
     <meta name="theme-color" content="#F5FBF6" id="metaThemeColor" />
+    <link rel="icon" type="image/png" href="assets/hogworks/favicon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,6 +31,14 @@
           const saved = localStorage.getItem("idkserver_theme");
           if (saved === "dark" || saved === "light") {
             document.documentElement.setAttribute("data-theme", saved);
+          } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch {}
+        try {
+          const savedLang = localStorage.getItem("idkserver_lang");
+          if (savedLang === "de" || savedLang === "en" || savedLang === "pl") {
+            document.documentElement.setAttribute("lang", savedLang);
           }
         } catch {}
       })();
@@ -31,6 +47,8 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body id="top">
+    <a class="skip-link" href="#mainContent" data-i18n="skipToContent">Skip to content</a>
+
     <!-- Hidden SVG clipPaths for authentic M3 Expressive shape geometry -->
     <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
@@ -46,14 +64,13 @@
     <div class="topbar-shell container">
       <header class="m3-floating-bar">
         <a class="brand-mark" href="#top" aria-label="jarek.idkserver.de Home">
-          <span class="brand-shape" aria-hidden="true">
-            <svg viewBox="0 0 100 100" width="28" height="28">
-              <path
-                fill="currentColor"
-                d="M 99.1000 50.0000 C 99.1000 51.9796 96.5487 54.1315 95.1107 55.9389 C 93.6728 57.7464 90.9847 58.9323 90.4723 60.8445 C 89.9599 62.7567 91.6949 65.1278 92.0365 67.4121 C 92.3781 69.6963 93.5117 72.8356 92.5218 74.5500 C 91.5320 76.2644 88.2466 76.8523 86.0976 77.6986 C 83.9486 78.5449 81.0276 78.2280 79.6278 79.6278 C 78.2280 81.0276 78.5449 83.9486 77.6986 86.0976 C 76.8523 88.2466 76.2644 91.5320 74.5500 92.5218 C 72.8356 93.5117 69.6963 92.3781 67.4121 92.0365 C 65.1278 91.6949 62.7567 89.9599 60.8445 90.4723 C 58.9323 90.9847 57.7464 93.6728 55.9389 95.1107 C 54.1315 96.5487 51.9796 99.1000 50.0000 99.1000 C 48.0204 99.1000 45.8685 96.5487 44.0611 95.1107 C 42.2536 93.6728 41.0677 90.9847 39.1555 90.4723 C 37.2433 89.9599 34.8722 91.6949 32.5879 92.0365 C 30.3037 92.3781 27.1644 93.5117 25.4500 92.5218 C 23.7356 91.5320 23.1477 88.2466 22.3014 86.0976 C 21.4551 83.9486 21.7720 81.0276 20.3722 79.6278 C 18.9724 78.2280 16.0514 78.5449 13.9024 77.6986 C 11.7534 76.8523 8.4680 76.2644 7.4782 74.5500 C 6.4883 72.8356 7.6219 69.6963 7.9635 67.4121 C 8.3051 65.1278 10.0401 62.7567 9.5277 60.8445 C 9.0153 58.9323 6.3272 57.7464 4.8893 55.9389 C 3.4513 54.1315 0.9000 51.9796 0.9000 50.0000 C 0.9000 48.0204 3.4513 45.8685 4.8893 44.0611 C 6.3272 42.2536 9.0153 41.0677 9.5277 39.1555 C 10.0401 37.2433 8.3051 34.8722 7.9635 32.5879 C 7.6219 30.3037 6.4883 27.1644 7.4782 25.4500 C 8.4680 23.7356 11.7534 23.1477 13.9024 22.3014 C 16.0514 21.4551 18.9724 21.7720 20.3722 20.3722 C 21.7720 18.9724 21.4551 16.0514 22.3014 13.9024 C 23.1477 11.7534 23.7356 8.4680 25.4500 7.4782 C 27.1644 6.4883 30.3037 7.6219 32.5879 7.9635 C 34.8722 8.3051 37.2433 10.0401 39.1555 9.5277 C 41.0677 9.0153 42.2536 6.3272 44.0611 4.8893 C 45.8685 3.4513 48.0204 0.9000 50.0000 0.9000 C 51.9796 0.9000 54.1315 3.4513 55.9389 4.8893 C 57.7464 6.3272 58.9323 9.0153 60.8445 9.5277 C 62.7567 10.0401 65.1278 8.3051 67.4121 7.9635 C 69.6963 7.6219 72.8356 6.4883 74.5500 7.4782 C 76.2644 8.4680 76.8523 11.7534 77.6986 13.9024 C 78.5449 16.0514 78.2280 18.9724 79.6278 20.3722 C 81.0276 21.7720 83.9486 21.4551 86.0976 22.3014 C 88.2466 23.1477 91.5320 23.7356 92.5218 25.4500 C 93.5117 27.1644 92.3781 30.3037 92.0365 32.5879 C 91.6949 34.8722 89.9599 37.2433 90.4723 39.1555 C 90.9847 41.0677 93.6728 42.2536 95.1107 44.0611 C 96.5487 45.8685 99.1000 48.0204 99.1000 50.0000 Z"
-              />
-            </svg>
-          </span>
+          <img
+            class="brand-emblem"
+            src="assets/hogworks/logo-steampunk.png"
+            alt="HogWorks Emblem"
+            width="32"
+            height="32"
+          />
           <span class="brand-text">jarek<span class="brand-tld">.idkserver.de</span></span>
         </a>
 
@@ -61,19 +78,27 @@
           <a class="seg-item" href="https://idkserver.de" data-domain="hub">Hub</a>
           <a class="seg-item" href="https://franek.idkserver.de" data-domain="franek">Franek</a>
           <a class="seg-item is-active" href="#top" aria-current="page" data-domain="jarek">Jarek</a>
+          <a class="seg-item" href="https://books.idkserver.de" data-domain="books">Books</a>
         </nav>
 
         <div class="topbar-actions">
           <div class="desktop-section-links" aria-label="Page sections">
-            <a class="text-link" href="#projects">Projects</a>
-            <a class="text-link" href="#archive" id="navArchiveLink" hidden>More</a>
+            <a class="text-link" href="#support" data-i18n="navSupport">Support</a>
+            <a class="text-link" href="#games" data-i18n="navGames">Games</a>
             <a class="text-link" href="#github">GitHub</a>
           </div>
+
+          <div class="lang-switcher" role="group" aria-label="Language" data-i18n-aria="langGroupLabel">
+            <button class="lang-btn" type="button" data-lang="de" aria-pressed="false">DE</button>
+            <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button class="lang-btn" type="button" data-lang="pl" aria-pressed="false">PL</button>
+          </div>
+
           <button
             class="m3-icon-btn"
             id="themeToggleBtn"
             type="button"
-            aria-label="Toggle dark mode"
+            aria-label="Switch to dark mode"
             title="Switch light / dark theme"
           >
             <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -88,96 +113,452 @@
       </header>
     </div>
 
-    <main>
+    <main id="mainContent">
       <!-- Hero Section -->
       <section class="hero container">
         <div class="hero-bento">
           <div class="hero-copy-card reveal">
-            <div class="m3-eyebrow-pill">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span id="heroEyebrow">JAREK POROMBKA · GAMES &amp; SOFTWARE</span>
+            <div class="hero-pills">
+              <div class="m3-eyebrow-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span data-i18n="heroEyebrow">JAREK POROMBKA · HOGWORKS GAME LAB</span>
+              </div>
+              <a
+                class="new-site-pill"
+                href="https://hogworks.de"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-domain="hogworks"
+              >
+                <span data-i18n="newSiteBanner">New official site: hogworks.de ↗</span>
+              </a>
             </div>
 
-            <h1 class="m3-display">
-              <span id="heroHeadlinePrefix">Indie games</span><br />
-              <span id="heroHeadlineJoin">&amp;</span>
-              <span class="m3-highlight" id="heroHeadlineHighlight">software.</span>
+            <h1 class="m3-display" data-i18n-html="heroHeadline">
+              Retro Reimagined.<br />
+              Classic Board Games.<br />
+              <span class="m3-highlight">Original Ideas.</span>
             </h1>
 
-            <p class="hero-lead" id="heroIntro">
-              Building ad-free indie games, Android apps, and software tools — developed openly from
-              my corner of idkserver.de.
+            <p class="hero-lead" data-i18n-html="heroIntro">
+              Jarek's games now live at his own independent lab <strong>hogworks.de</strong>. This
+              page on <strong>idkserver.de</strong> showcases his releases and lets you support his
+              work directly via <strong>PayPal QR</strong> or <strong>Ko-fi</strong>.
             </p>
 
             <div class="m3-btn-group">
-              <a class="m3-btn m3-btn-filled" href="#projects">
-                <span>Explore projects</span>
+              <a
+                class="m3-btn m3-btn-filled"
+                href="https://hogworks.de"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-domain="hogworks"
+              >
+                <span data-i18n="visitHogworks">Visit hogworks.de</span>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 5v14M19 12l-7 7-7-7" />
+                  <path d="M7 17 17 7M7 7h10v10" />
                 </svg>
               </a>
               <a
                 class="m3-btn m3-btn-tonal"
-                id="heroGithubBtn"
-                href="https://github.com/jarekporombka"
+                href="https://ko-fi.com/jarekporombka"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-support="kofi"
               >
-                <span id="heroGithubLabel">GitHub @jarekporombka</span>
+                <span data-i18n="heroKofiBtn">Support on Ko-fi ↗</span>
+              </a>
+              <a class="m3-btn m3-btn-outlined" href="#support">
+                <span data-i18n="heroPaypalBtn">PayPal QR Code</span>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7M7 7h10v10" />
+                  <path d="M12 5v14M19 12l-7 7-7-7" />
                 </svg>
               </a>
             </div>
           </div>
 
-          <!-- Right Expressive Identity / Portrait Stack -->
+          <!-- Right Expressive Identity Stack -->
           <div class="hero-side reveal" style="--delay: 80ms">
             <div class="identity-card" id="identityCard">
               <div class="identity-top">
                 <div class="avatar-frame" id="avatarFrame">
-                  <img id="profileImage" class="avatar-photo" alt="Jarek Porombka" hidden />
-                  <div class="avatar-monogram" id="portraitInitials" aria-hidden="true">JP</div>
+                  <img
+                    id="profileImage"
+                    class="avatar-photo"
+                    src="assets/hogworks/avatar.jpg"
+                    alt="Jarek Porombka — HogWorks Founder"
+                  />
+                  <div class="avatar-monogram" id="portraitInitials" hidden aria-hidden="true">JP</div>
                 </div>
-                <div class="status-chip">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  <span>OPEN SOURCE</span>
-                </div>
+                <img
+                  class="lab-seal"
+                  src="assets/hogworks/logo.png"
+                  alt="HogWorks Game Lab Seal"
+                  width="82"
+                  height="82"
+                />
               </div>
 
               <div class="identity-focus">
-                <p class="identity-label">CURRENTLY BUILDING</p>
-                <p class="identity-title" id="heroSpotlightName">HogDrop</p>
-                <div class="chip-row" id="heroFocusChips">
-                  <span class="m3-chip">Godot</span>
-                  <span class="m3-chip">GDScript</span>
+                <p class="identity-label" data-i18n="founderRole">ENGINEER &amp; INDIE GAME MAKER</p>
+                <p class="identity-title">Jarek Porombka</p>
+                <div class="chip-row">
+                  <span class="m3-chip" data-i18n="pillOpenSource">Open-Source</span>
+                  <span class="m3-chip" data-i18n="pillNoAds">No Ads</span>
+                  <span class="m3-chip" data-i18n="pillNoIap">Zero Microtransactions</span>
                   <span class="m3-chip">Android</span>
                 </div>
               </div>
             </div>
 
             <div class="mini-bento-row">
-              <a class="mini-tile tone-secondary" href="#projects">
-                <span class="mini-kicker" id="heroReposKicker">PUBLIC REPO</span>
-                <span class="mini-value" id="heroReposCount">1</span>
-                <span class="mini-sub">Synced with GitHub</span>
+              <a class="mini-tile tone-secondary" href="#games">
+                <span class="mini-kicker" data-i18n="miniGamesKicker">RELEASED GAMES</span>
+                <span class="mini-value">3</span>
+                <span class="mini-sub">HogDrop · Snapo · RetroLCD</span>
               </a>
-              <a class="mini-tile tone-tertiary" href="#github">
-                <span class="mini-kicker">PRIMARY STACK</span>
-                <span class="mini-value mini-value-sm" id="heroPrimaryStack">GDScript</span>
-                <span class="mini-sub">Free &amp; ad-free</span>
+              <a
+                class="mini-tile tone-tertiary"
+                href="https://hogworks.de"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-domain="hogworks"
+              >
+                <span class="mini-kicker" data-i18n="miniSiteKicker">OFFICIAL SITE</span>
+                <span class="mini-value mini-value-sm">hogworks.de ↗</span>
+                <span class="mini-sub" data-i18n="miniSiteSub">Game Lab • Est. 1986</span>
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 01: Live Projects -->
-      <section class="section container" id="projects" aria-labelledby="projectsHeading">
+      <!-- Section 01: Support Jarek (Ko-fi + Directly Visible PayPal QR) -->
+      <section class="section container" id="support" aria-labelledby="supportHeading">
         <div class="section-head reveal">
           <div>
-            <span class="m3-section-tag">01 · PROJECTS</span>
-            <h2 class="m3-headline" id="projectsHeading">Active Projects</h2>
+            <span class="m3-section-tag" data-i18n="supportTag">01 · SUPPORT JAREK</span>
+            <h2 class="m3-headline" id="supportHeading" data-i18n="supportHeading">Support Jarek's Work</h2>
+          </div>
+          <p class="section-lead" data-i18n="supportLead">
+            Free to play, open-source, no ads, and zero microtransactions — fuel the lab with a coffee.
+          </p>
+        </div>
+
+        <div class="support-bento">
+          <!-- Left: Story + Ko-fi / PayPal.me / HogWorks buttons -->
+          <article class="support-story-card reveal">
+            <div class="coin-row">
+              <img
+                class="about-coin"
+                src="assets/hogworks/coin.png"
+                alt="HogWorks Lab Approved Coin"
+                width="96"
+                height="96"
+              />
+              <div>
+                <span class="coin-badge-pill" data-i18n="coinCaption">100% FREE · NO BS</span>
+                <h3 class="support-story-title" data-i18n="aboutLead">
+                  Engineer by blood, nature, and conviction.
+                </h3>
+              </div>
+            </div>
+
+            <p class="support-body" data-i18n="aboutBody">
+              I build games the honest way — no nonsense, no shady tricks, no ads, and zero
+              microtransactions. Just clean mechanics, respect for the player, and open code.
+              Everything here is free to play and explore.
+            </p>
+            <p class="support-body support-prompt" data-i18n="aboutPrompt">
+              If my free projects bring you joy and you'd like to buy me a coffee to keep the lab
+              running, you can support my work here:
+            </p>
+
+            <div class="support-btn-row">
+              <a
+                class="m3-btn m3-btn-filled btn-compact"
+                href="https://ko-fi.com/jarekporombka"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-support="kofi"
+              >
+                <span data-i18n="kofiBtn">Buy me a coffee on Ko-fi ↗</span>
+              </a>
+              <a
+                class="m3-btn m3-btn-tonal btn-compact"
+                href="https://www.paypal.com/paypalme/jarekporombka"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-support="paypal"
+              >
+                <span data-i18n="paypalBtn">Support via PayPal.me ↗</span>
+              </a>
+              <a
+                class="m3-btn m3-btn-outlined btn-compact"
+                href="https://hogworks.de"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-domain="hogworks"
+              >
+                <span data-i18n="visitHogworks">Visit hogworks.de</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Right: Directly Visible Offline PayPal QR Code -->
+          <aside class="paypal-qr-card reveal" style="--delay: 80ms" aria-label="PayPal.me QR code">
+            <div class="qr-card-head">
+              <span class="qr-kicker" data-i18n="qrKicker">PAYPAL.ME QR CODE</span>
+              <h3 class="qr-card-title" data-i18n="qrCardTitle">Scan to support Jarek</h3>
+            </div>
+
+            <div class="qr-surface">
+              <img
+                src="assets/hogworks/paypal-qr.svg"
+                alt="PayPal.me QR code for Jarek Porombka"
+                width="210"
+                height="210"
+              />
+            </div>
+
+            <p class="qr-url">paypal.me/jarekporombka</p>
+
+            <div class="qr-card-actions">
+              <button class="m3-btn m3-btn-outlined btn-compact" type="button" id="openQrBtn">
+                <span data-i18n="enlargeQrBtn">Enlarge QR</span>
+              </button>
+              <button class="m3-btn m3-btn-filled btn-compact" type="button" id="copyPaypalBtn">
+                <span data-i18n="copyPaypalLink">Copy link</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- M3 Expressive Wavy Divider -->
+      <div class="wavy-divider container" aria-hidden="true">
+        <svg viewBox="0 0 600 18" preserveAspectRatio="none" width="100%" height="18">
+          <path
+            d="M0 9 Q 15 1, 30 9 T 60 9 T 90 9 T 120 9 T 150 9 T 180 9 T 210 9 T 240 9 T 270 9 T 300 9 T 330 9 T 360 9 T 390 9 T 420 9 T 450 9 T 480 9 T 510 9 T 540 9 T 570 9 T 600 9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <!-- Section 02: HogWorks Games -->
+      <section class="section container" id="games" aria-labelledby="gamesHeading">
+        <div class="section-head reveal">
+          <div>
+            <span class="m3-section-tag" data-i18n="gamesTag">02 · HOGWORKS GAMES</span>
+            <h2 class="m3-headline" id="gamesHeading" data-i18n="gamesHeading">Games for Android</h2>
+          </div>
+          <p class="section-lead" data-i18n="gamesLead">
+            Click any screenshot to enlarge, grab the APK directly, or inspect the source code on GitHub.
+          </p>
+        </div>
+
+        <div class="hogworks-games-grid">
+          <!-- HogDrop -->
+          <article class="game-card reveal">
+            <button
+              class="game-shot-stage stage-hogdrop"
+              type="button"
+              data-lightbox-src="assets/hogworks/hogdrop.jpg"
+              data-lightbox-alt="HogDrop — Gameplay"
+              aria-label="Enlarge HogDrop screenshot"
+              data-i18n-aria="enlargeHogdrop"
+            >
+              <span class="game-fig">FIG. 01</span>
+              <span class="phone-frame">
+                <img src="assets/hogworks/hogdrop.jpg" alt="HogDrop gameplay screenshot" loading="lazy" />
+              </span>
+              <span class="zoom-hint" aria-hidden="true">⤢</span>
+            </button>
+
+            <div class="game-body">
+              <div class="game-meta">
+                <span class="m3-tag" data-i18n="hogdropCat">BOARD GAME · OPEN-SOURCE</span>
+                <span class="updated-label">Android</span>
+              </div>
+              <h3 class="game-title">HogDrop</h3>
+              <p class="game-desc" data-i18n="hogdropDesc">
+                Digital tribute to the classic dice-and-pigs tabletop board game. Roll the die,
+                place your pigs, and push your luck against bots or friends over local WLAN.
+              </p>
+              <div class="game-actions">
+                <a
+                  class="m3-btn m3-btn-filled btn-compact"
+                  href="https://github.com/jarekporombka/HogDrop/releases/download/v1.0/HogDrop_v1.0.apk"
+                  data-apk="hogdrop"
+                >
+                  <span data-i18n="downloadApk">Download APK (Android)</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+                <a
+                  class="m3-btn m3-btn-outlined btn-compact"
+                  href="https://github.com/jarekporombka/HogDrop"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-github="hogdrop"
+                >
+                  <span>GitHub ↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Snapo -->
+          <article class="game-card reveal" style="--delay: 70ms">
+            <button
+              class="game-shot-stage stage-snapo"
+              type="button"
+              data-lightbox-src="assets/hogworks/snapo.jpg"
+              data-lightbox-alt="Snapo — Gameplay"
+              aria-label="Enlarge Snapo screenshot"
+              data-i18n-aria="enlargeSnapo"
+            >
+              <span class="game-fig">FIG. 02</span>
+              <span class="phone-frame">
+                <img src="assets/hogworks/snapo.jpg" alt="Snapo gameplay screenshot" loading="lazy" />
+              </span>
+              <span class="zoom-hint" aria-hidden="true">⤢</span>
+            </button>
+
+            <div class="game-body">
+              <div class="game-meta">
+                <span class="m3-tag" data-i18n="snapoCat">BLOCK PUZZLE · MULTI-SKIN</span>
+                <span class="updated-label">Android</span>
+              </div>
+              <h3 class="game-title">Snapo</h3>
+              <p class="game-desc" data-i18n="snapoDesc">
+                Tactile multi-skin block puzzle game built around satisfying grid-fitting mechanics,
+                handcrafted visual themes, and pure logical flow.
+              </p>
+              <div class="game-actions">
+                <a
+                  class="m3-btn m3-btn-filled btn-compact"
+                  href="https://github.com/jarekporombka/Snapo/releases/latest/download/Snapo.apk"
+                  data-apk="snapo"
+                >
+                  <span data-i18n="downloadApk">Download APK (Android)</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+                <a
+                  class="m3-btn m3-btn-outlined btn-compact"
+                  href="https://github.com/jarekporombka/Snapo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-github="snapo"
+                >
+                  <span>GitHub ↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- RetroLCD -->
+          <article class="game-card reveal" style="--delay: 140ms">
+            <button
+              class="game-shot-stage stage-retrolcd"
+              type="button"
+              data-lightbox-src="assets/hogworks/retrolcd.jpg"
+              data-lightbox-alt="RetroLCD — Gameplay"
+              aria-label="Enlarge RetroLCD screenshot"
+              data-i18n-aria="enlargeRetrolcd"
+            >
+              <span class="game-fig">FIG. 03</span>
+              <span class="phone-frame">
+                <img src="assets/hogworks/retrolcd.jpg" alt="RetroLCD gameplay screenshot" loading="lazy" />
+              </span>
+              <span class="zoom-hint" aria-hidden="true">⤢</span>
+            </button>
+
+            <div class="game-body">
+              <div class="game-meta">
+                <span class="m3-tag" data-i18n="retrolcdCat">HANDHELD TRIBUTE · MULTI-GAME</span>
+                <span class="updated-label">Android</span>
+              </div>
+              <h3 class="game-title">RetroLCD</h3>
+              <p class="game-desc" data-i18n="retrolcdDesc">
+                1990s handheld multi-game tribute with authentic segmented LCD aesthetics, tactile
+                physical button layouts, and custom console skins.
+              </p>
+              <div class="game-actions">
+                <a
+                  class="m3-btn m3-btn-filled btn-compact"
+                  href="https://github.com/jarekporombka/RetroLCD/releases/latest/download/RetroLCD.apk"
+                  data-apk="retrolcd"
+                >
+                  <span data-i18n="downloadApk">Download APK (Android)</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+                <a
+                  class="m3-btn m3-btn-outlined btn-compact"
+                  href="https://github.com/jarekporombka/RetroLCD"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-github="retrolcd"
+                >
+                  <span>GitHub ↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- The Workshop Card -->
+        <article class="workshop-card reveal">
+          <img
+            class="workshop-stamp"
+            src="assets/hogworks/stamp-blueprint.png"
+            alt="HogWorks Blueprint Stamp"
+            width="84"
+            height="84"
+            loading="lazy"
+          />
+          <div class="workshop-copy">
+            <span class="m3-section-tag" data-i18n="workshopTag">OTHER WORKS</span>
+            <h3 class="workshop-title" data-i18n="workshopTitle">The Workshop</h3>
+            <p class="workshop-desc" data-i18n="workshopDesc">
+              Beyond games, the lab occasionally tinkers with physical prototypes, mechanical
+              contraptions, and custom tools.
+            </p>
+          </div>
+          <a
+            class="m3-btn m3-btn-outlined btn-compact"
+            href="https://hogworks.de#workshop"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-domain-hash="hogworks:#workshop"
+          >
+            <span data-i18n="workshopCta">Open on hogworks.de ↗</span>
+          </a>
+        </article>
+      </section>
+
+      <!-- M3 Expressive Wavy Divider -->
+      <div class="wavy-divider container" aria-hidden="true">
+        <svg viewBox="0 0 600 18" preserveAspectRatio="none" width="100%" height="18">
+          <path
+            d="M0 9 Q 15 1, 30 9 T 60 9 T 90 9 T 120 9 T 150 9 T 180 9 T 210 9 T 240 9 T 270 9 T 300 9 T 330 9 T 360 9 T 390 9 T 420 9 T 450 9 T 480 9 T 510 9 T 540 9 T 570 9 T 600 9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <!-- Section 03: Open Source & GitHub -->
+      <section class="section container" id="github" aria-labelledby="githubHeading">
+        <div class="section-head reveal">
+          <div>
+            <span class="m3-section-tag" data-i18n="githubTag">03 · OPEN SOURCE</span>
+            <h2 class="m3-headline" id="githubHeading">GitHub</h2>
           </div>
 
           <div class="sync-controls">
@@ -200,61 +581,6 @@
           </div>
         </div>
 
-        <!-- Language Filter Chips (auto-shown when 3+ repos & 2+ languages exist) -->
-        <div class="filter-bar" id="filterBar" hidden aria-label="Filter projects by language"></div>
-
-        <!-- Adaptive Project Grid -->
-        <div class="project-grid" id="projectGrid" aria-live="polite">
-          <div class="skeleton-card" aria-hidden="true">
-            <div class="skeleton-media"></div>
-            <div class="skeleton-body">
-              <div class="skeleton-bar short"></div>
-              <div class="skeleton-bar title"></div>
-              <div class="skeleton-bar full"></div>
-              <div class="skeleton-bar mid"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Optional Section 02: More Repositories (auto-shown when repos exceed featured grid) -->
-      <section class="section container" id="archive" hidden aria-labelledby="archiveHeading">
-        <div class="section-head reveal">
-          <div>
-            <span class="m3-section-tag">02 · REPOSITORIES</span>
-            <h2 class="m3-headline" id="archiveHeading">More Projects</h2>
-          </div>
-          <p class="section-lead">Additional public repositories and experiments on GitHub.</p>
-        </div>
-
-        <div class="archive-list" id="archiveList"></div>
-      </section>
-
-      <!-- M3 Expressive Wavy Divider -->
-      <div class="wavy-divider container" aria-hidden="true">
-        <svg viewBox="0 0 600 18" preserveAspectRatio="none" width="100%" height="18">
-          <path
-            d="M0 9 Q 15 1, 30 9 T 60 9 T 90 9 T 120 9 T 150 9 T 180 9 T 210 9 T 240 9 T 270 9 T 300 9 T 330 9 T 360 9 T 390 9 T 420 9 T 450 9 T 480 9 T 510 9 T 540 9 T 570 9 T 600 9"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            stroke-linecap="round"
-          />
-        </svg>
-      </div>
-
-      <!-- Section 02 (or 03): GitHub -->
-      <section class="section container" id="github" aria-labelledby="githubHeading">
-        <div class="section-head reveal">
-          <div>
-            <span class="m3-section-tag" id="githubSectionNumber">02 · CODE</span>
-            <h2 class="m3-headline" id="githubHeading">GitHub</h2>
-          </div>
-          <p class="section-lead">
-            Source code, releases, and everything currently being developed in public.
-          </p>
-        </div>
-
         <article class="github-card reveal">
           <div class="github-main">
             <div class="github-top-row">
@@ -263,8 +589,8 @@
             </div>
 
             <h3 class="github-handle" id="githubHandle">@jarekporombka</h3>
-            <p class="github-blurb">
-              All public repositories, open-source games, and future releases live here.
+            <p class="github-blurb" data-i18n="githubBlurb">
+              All public repositories, open-source games, APK releases, and future projects live here.
             </p>
 
             <div class="github-actions-row">
@@ -275,45 +601,47 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>Open GitHub</span>
+                <span data-i18n="openGithub">Open GitHub</span>
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7M7 7h10v10" />
                 </svg>
               </a>
 
-              <button
-                class="m3-btn m3-btn-outlined btn-compact qr-trigger"
-                id="openQrBtn"
-                type="button"
+              <a
+                class="m3-btn m3-btn-outlined btn-compact"
+                href="mailto:kontakt@hogworks.de"
+                id="contactEmailLink"
               >
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
-                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
-                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
-                  <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7" />
-                </svg>
-                <span>QR Code</span>
+                <span>kontakt@hogworks.de</span>
+              </a>
+
+              <button
+                class="m3-btn m3-btn-outlined btn-compact"
+                type="button"
+                id="copyEmailBtn"
+              >
+                <span data-i18n="copyEmail">Copy email</span>
               </button>
             </div>
           </div>
 
           <div class="github-metrics-grid" id="githubMetrics">
             <div class="metric-tile">
-              <span class="metric-val" id="metricRepos">—</span>
-              <span class="metric-lbl" id="metricReposLbl">Public Repo</span>
+              <span class="metric-val" id="metricRepos">3</span>
+              <span class="metric-lbl" id="metricReposLbl">Public Repos</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-val" id="metricStars">—</span>
+              <span class="metric-val" id="metricStars">1</span>
               <span class="metric-lbl" id="metricStarsLbl">Total Star</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-val metric-val-sm" id="metricStack">—</span>
-              <span class="metric-lbl">Primary Stack</span>
+              <span class="metric-val metric-val-sm" id="metricStack">GDScript</span>
+              <span class="metric-lbl" data-i18n="primaryStack">Primary Stack</span>
             </div>
           </div>
         </article>
 
-        <div class="social-links-row" id="socialLinksRow" hidden></div>
+        <div class="live-repo-list" id="liveRepoList" aria-live="polite"></div>
       </section>
     </main>
 
@@ -322,49 +650,79 @@
       <div class="m3-footer-card">
         <div class="footer-brand">
           <span class="footer-logo">jarek.idkserver.de</span>
-          <span class="footer-meta">Jarek Porombka · 2026</span>
+          <span class="footer-meta">Jarek Porombka · 2027</span>
         </div>
 
         <div class="footer-links">
+          <a href="https://hogworks.de" target="_blank" rel="noopener noreferrer" data-domain="hogworks">hogworks.de</a>
           <a href="https://idkserver.de" data-domain="hub">idkserver.de</a>
           <a href="https://franek.idkserver.de" data-domain="franek">franek.idkserver.de</a>
+          <a href="https://books.idkserver.de" data-domain="books">books.idkserver.de</a>
           <a id="footerGithubLink" href="https://github.com/jarekporombka" target="_blank" rel="noopener noreferrer">@jarekporombka</a>
+          <a href="https://ko-fi.com/jarekporombka" target="_blank" rel="noopener noreferrer" data-support="kofi">Ko-fi</a>
+          <a href="https://www.paypal.com/paypalme/jarekporombka" target="_blank" rel="noopener noreferrer" data-support="paypal">PayPal.me</a>
         </div>
       </div>
     </footer>
 
     <!-- Mobile M3 Expressive Floating Bottom Dock -->
     <nav class="mobile-dock" aria-label="Quick section navigation">
-      <a class="dock-item is-active" href="#top">Home</a>
-      <a class="dock-item" href="#projects">Projects</a>
+      <a class="dock-item is-active" href="#top" data-i18n="dockHome">Home</a>
+      <a class="dock-item" href="#support" data-i18n="dockSupport">Support</a>
+      <a class="dock-item" href="#games" data-i18n="dockGames">Games</a>
       <a class="dock-item" href="#github">GitHub</a>
     </nav>
 
-    <!-- M3 Expressive QR Dialog Modal -->
+    <!-- Offline PayPal QR Dialog Modal -->
     <dialog class="m3-dialog" id="qrDialog" aria-labelledby="qrDialogTitle">
       <div class="dialog-head">
         <div>
-          <span class="dialog-kicker">SCAN TO OPEN</span>
-          <h3 class="dialog-title" id="qrDialogTitle">@jarekporombka</h3>
+          <span class="dialog-kicker" data-i18n="qrKicker">PAYPAL.ME QR CODE</span>
+          <h3 class="dialog-title" id="qrDialogTitle" data-i18n="qrCardTitle">Scan to support Jarek</h3>
         </div>
-        <button class="m3-icon-btn" id="qrDialogClose" type="button" aria-label="Close dialog">
+        <button class="m3-icon-btn" id="qrDialogClose" type="button" aria-label="Close dialog" data-i18n-aria="closeDialog">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
       </div>
       <div class="dialog-qr-frame">
-        <img id="qrDialogImg" alt="GitHub profile QR code" width="210" height="210" />
+        <img
+          src="assets/hogworks/paypal-qr.svg"
+          alt="PayPal.me QR code for Jarek Porombka"
+          width="240"
+          height="240"
+        />
       </div>
+      <p class="dialog-url">paypal.me/jarekporombka</p>
       <a
         class="m3-btn m3-btn-filled btn-full"
         id="qrDialogLink"
-        href="https://github.com/jarekporombka"
+        href="https://www.paypal.com/paypalme/jarekporombka"
         target="_blank"
         rel="noopener noreferrer"
+        data-support="paypal"
       >
-        <span>Open on GitHub ↗</span>
+        <span data-i18n="openPaypal">Open PayPal.me ↗</span>
       </a>
+    </dialog>
+
+    <!-- Screenshot Lightbox Dialog -->
+    <dialog class="m3-dialog lightbox-dialog" id="lightboxDialog" aria-labelledby="lightboxCaption">
+      <div class="dialog-head">
+        <div>
+          <span class="dialog-kicker">HOGWORKS · ANDROID</span>
+          <h3 class="dialog-title" id="lightboxCaption">Screenshot</h3>
+        </div>
+        <button class="m3-icon-btn" id="lightboxClose" type="button" aria-label="Close dialog" data-i18n-aria="closeDialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
     </dialog>
 
     <script src="config.js"></script>

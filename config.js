@@ -1,66 +1,72 @@
 /**
- * Central portfolio configuration for Jarek Porombka (jarek.idkserver.de).
- * Edit text, photo path, project covers, or GitHub options here.
+ * Central configuration for jarek.idkserver.de (HogWorks Companion & Support Page).
+ * Adjust URLs, screenshots, or defaults here without editing HTML or app logic.
  */
 window.PORTFOLIO_CONFIG = {
-  // Identity & branding
   name: "Jarek Porombka",
-  eyebrow: "JAREK POROMBKA · GAMES & SOFTWARE",
   initials: "JP",
-  defaultTheme: "light", // "light" or "dark"
+  defaultTheme: "auto", // "auto" (prefers-color-scheme), "light", or "dark"
+  defaultLang: "auto", // "auto" (navigator.language), "de", "en", or "pl"
 
   // Network links
   domains: {
     hub: "https://idkserver.de",
     franek: "https://franek.idkserver.de",
     jarek: "https://jarek.idkserver.de",
+    hogworks: "https://hogworks.de",
+    books: "https://books.idkserver.de",
   },
 
-  // Hero copy
-  headlinePrefix: "Indie games",
-  headlineJoin: "&",
-  headlineHighlight: "software.",
-  intro:
-    "Building ad-free indie games, Android apps, and software tools — developed openly from my corner of idkserver.de.",
-  useGitHubBioIfAvailable: false,
+  // Copied HogWorks visual assets
+  photoUrl: "assets/hogworks/avatar.jpg",
 
-  // Optional profile photo: drop your image into assets/ and set e.g. "assets/profile.jpg"
-  // Leave null to display the styled Material 3 Expressive monogram emblem (zero 404 requests).
-  photoUrl: null,
+  // Support & contact
+  support: {
+    kofi: "https://ko-fi.com/jarekporombka",
+    paypal: "https://www.paypal.com/paypalme/jarekporombka",
+    email: "kontakt@hogworks.de",
+    paypalQr: "assets/hogworks/paypal-qr.svg",
+  },
 
-  // GitHub integration (works on pure static hosting via public GitHub REST API)
+  // Featured HogWorks games
+  hogworksGames: [
+    {
+      id: "hogdrop",
+      name: "HogDrop",
+      fig: "FIG. 01",
+      screenshot: "assets/hogworks/hogdrop.jpg",
+      github: "https://github.com/jarekporombka/HogDrop",
+      apk: "https://github.com/jarekporombka/HogDrop/releases/download/v1.0/HogDrop_v1.0.apk",
+    },
+    {
+      id: "snapo",
+      name: "Snapo",
+      fig: "FIG. 02",
+      screenshot: "assets/hogworks/snapo.jpg",
+      github: "https://github.com/jarekporombka/Snapo",
+      apk: "https://github.com/jarekporombka/Snapo/releases/latest/download/Snapo.apk",
+    },
+    {
+      id: "retrolcd",
+      name: "RetroLCD",
+      fig: "FIG. 03",
+      screenshot: "assets/hogworks/retrolcd.jpg",
+      github: "https://github.com/jarekporombka/RetroLCD",
+      apk: "https://github.com/jarekporombka/RetroLCD/releases/latest/download/RetroLCD.apk",
+    },
+  ],
+
+  // GitHub live stats integration
   githubUsername: "jarekporombka",
   githubCacheMinutes: 30,
   hideForks: true,
-  hideArchivedInFeatured: true,
-  maxFeaturedRepos: 4,
 
-  // Optional: pin specific repository names to always appear first, e.g. ["HogDrop"]
-  featuredRepos: [],
-
-  // Optional: hide specific repository names, e.g. ["jarekporombka"]
-  excludedRepos: [],
-
-  // Optional: custom metadata & cover screenshot overrides per repository name
-  repoOverrides: {
-    HogDrop: {
-      category: "GAME DEV · ANDROID",
-      tags: ["Godot", "Android"],
-      // coverImage: "assets/hogdrop.png",
-    },
-  },
-
-  // Optional extra links shown in the GitHub section (leave empty if unused)
-  socialLinks: [
-    // { label: "Email", href: "mailto:you@example.com" },
-  ],
-
-  // Offline / rate-limit fallback snapshot (used only if GitHub API is unreachable and no cache exists)
+  // Offline / rate-limit fallback snapshot
   fallbackProfile: {
     login: "jarekporombka",
     name: "Jarek Porombka",
     html_url: "https://github.com/jarekporombka",
-    public_repos: 1,
+    public_repos: 3,
     followers: 0,
     bio: null,
   },
@@ -69,18 +75,40 @@ window.PORTFOLIO_CONFIG = {
       name: "HogDrop",
       html_url: "https://github.com/jarekporombka/HogDrop",
       description:
-        "HogDrop is a classic turn-based dice game inspired by the traditional wooden pig dice game Schweinchenspiel. Built with Godot, designed specifically for Android, completely free, open-source, and ad-free.",
+        "Digital tribute to the classic dice-and-pigs tabletop board game Schweinchenspiel. Built with Godot for Android, open-source and ad-free.",
       language: "GDScript",
       stargazers_count: 1,
       forks_count: 0,
       fork: false,
       archived: false,
-      homepage: null,
-      topics: [],
-      default_branch: "main",
       pushed_at: "2026-12-30T16:20:44Z",
       updated_at: "2026-12-30T16:22:29Z",
-      license: { spdx_id: "GPL-3.0", name: "GNU General Public License v3.0" },
+    },
+    {
+      name: "Snapo",
+      html_url: "https://github.com/jarekporombka/Snapo",
+      description:
+        "Tactile multi-skin block puzzle game built around satisfying grid-fitting mechanics and pure logical flow.",
+      language: "GDScript",
+      stargazers_count: 0,
+      forks_count: 0,
+      fork: false,
+      archived: false,
+      pushed_at: "2026-12-30T16:20:44Z",
+      updated_at: "2026-12-30T16:22:29Z",
+    },
+    {
+      name: "RetroLCD",
+      html_url: "https://github.com/jarekporombka/RetroLCD",
+      description:
+        "1990s handheld multi-game tribute with authentic segmented LCD aesthetics and custom console skins.",
+      language: "GDScript",
+      stargazers_count: 0,
+      forks_count: 0,
+      fork: false,
+      archived: false,
+      pushed_at: "2026-12-30T16:20:44Z",
+      updated_at: "2026-12-30T16:22:29Z",
     },
   ],
 };
